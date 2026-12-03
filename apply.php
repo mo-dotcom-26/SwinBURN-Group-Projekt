@@ -9,11 +9,6 @@
   and saves it in the "eoi" table. The browser does not validate anything
   (the form has novalidate and no required/pattern attributes).
 
-  Page structure:
-  1. header   - shared navigation menu
-  2. main     - intro text, inclusion section, application form
-  3. footer   - Jira link, GitHub link and email link
-
   Styling: all styles come from the shared stylesheet (styleSwin.css). The
   rules for the date of birth boxes (.dob-fields, .dob-item) are at the end of
   that file.
