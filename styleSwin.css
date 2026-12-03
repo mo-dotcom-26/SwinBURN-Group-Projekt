@@ -666,3 +666,51 @@ nav a.logo-link:focus-visible {
     margin: 0 0 1rem;
   }
 }
+/* ==========================================================
+   MANAGE + LOGIN PAGE FIXES
+   ========================================================== */
+
+/* Password and number boxes look like the other inputs */
+input[type="password"],
+input[type="number"] {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--white);
+}
+
+/* Hidden label text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Manage table is wider (8 columns) */
+.table-wrapper table {
+  min-width: 900px;
+}
+
+/* Status dropdown + Update button sit side by side in a table cell */
+td select {
+  width: auto;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+td form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Small buttons stay small on phones too */
+.btn-small {
+  width: auto;
+}
