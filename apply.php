@@ -1,5 +1,5 @@
-<!doctype html>
-<!--
+<?php
+/*
   ==========================================================================
   Author: Nhat Nam
   Student ID: 106214409
@@ -14,80 +14,25 @@
   2. main     - intro text, inclusion section, application form
   3. footer   - Jira link, GitHub link and email link
 
-  Styling: shared styles come from the shared stylesheet (styleSwin.css).
-  This page only has one small embedded style block and one inline style.
+  Styling: all styles come from the shared stylesheet (styleSwin.css). The
+  rules for the date of birth boxes (.dob-fields, .dob-item) are at the end of
+  that file.
   ==========================================================================
--->
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Short summary of the page, shown by search engines -->
-    <meta
-      name="description"
-      content="Apply for a technical or user experience role at SwinBURN, an online retail platform hiring in Australia and Vietnam."
-    />
-    <meta name="author" content="Nhat Nam" />
-    <title>Apply | SwinBURN</title>
-    <!-- Shared stylesheet used by every page of the site -->
-    <link rel="stylesheet" href="styleSwin.css" />
 
-    <!-- Embedded CSS example (page-specific, kept short on purpose) -->
-    <!-- Embedded CSS: styles the small grey help text (hints) under form fields -->
-    <style>
-      .form-hint {
-        font-size: 0.85rem;
-        color: #555555;
-      }
-
-      /* Date of birth: day, month and year boxes sit side by side (Flexbox) */
-      .dob-fields {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem 1rem;
-      }
-
-      /* Day and month boxes are short, the year box a bit wider */
-      .dob-item {
-        flex: 0 1 6rem;
-      }
-
-      .dob-item:last-child {
-        flex-basis: 8rem;
-      }
-
-      /* Number boxes use the same look as the other text boxes */
-      .dob-item input {
-        width: 100%;
-        padding: 0.6rem 0.75rem;
-        font-family: inherit;
-        font-size: 1rem;
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        background-color: var(--white);
-      }
-    </style>
-  </head>
-  <body>
+  Shared head, navigation and the opening <body> tag come from
+  code_modules/header.php (Moritz). The variables below are read by that file.
+*/
+$pageTitle       = 'Apply | SwinBURN';
+$metaDescription = 'Apply for a technical or user experience role at SwinBURN, an online retail platform hiring in Australia and Vietnam.';
+$metaKeywords    = 'SwinBURN, apply, jobs, expression of interest, Vietnam, Australia';
+$currentPage     = 'apply';
+include 'code_modules/header.php';
+?>
     <!--
         Some parts of this code were generated or adapted using Claude (Anthropic, Claude Sonnet 5.5, October 2026).
         All code was reviewed, tested and adjusted by the author (Nhat Nam) before submission.
     -->
 
-    <!-- ===== HEADER: common navigation menu, same on every page ===== -->
-    <header>
-      <!-- aria-label tells screen readers what this navigation is for -->
-      <nav aria-label="Main navigation">
-        <a class="logo-link" href="index.php"><img class="logo" src="images/logo.png" alt="SwinBURN logo - go to the Home page"></a>
-        <a href="index.php">Home</a>
-        <a href="about.php">About</a>
-        <a href="jobs.php">Jobs</a>
-        <!-- aria-current="page" marks the page the visitor is on; the shared stylesheet highlights it -->
-        <a href="apply.php" aria-current="page">Apply</a>
-      </nav>
-    </header>
-
-    <!-- ===== MAIN: the unique content of this page ===== -->
     <main>
       <h1>Apply to SwinBURN</h1>
       <!-- Intro text: explains who can apply and links to the Jobs page for the reference number -->
