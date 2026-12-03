@@ -1,6 +1,8 @@
+--Written by Nguyen Nguyen Thuy Tram
 DROP TABLE IF EXISTS jobs;
 CREATE TABLE jobs (
-    job_reference VARCHAR(5) NOT NULL,
+    job_reference VARCHAR(5) --varchar instead of char in case of whitespace
+    NOT NULL,
     title VARCHAR(60) NOT NULL,
     quote_text TEXT NULL, 
     quote_author VARCHAR(50) NULL,
