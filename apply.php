@@ -4,7 +4,7 @@
   Author: Nhat Nam
   Student ID: 106214409
 
-  Part 2: this page is the Apply page of the dynamic site.
+  This page is the Apply page of the dynamic site.
   The form posts to process_eoi.php, which validates the data on the server
   and saves it in the "eoi" table. The browser does not validate anything
   (the form has novalidate and no required/pattern attributes).
@@ -587,22 +587,4 @@ include 'code_modules/header.php';
       </section>
     </main>
 
-    <!-- ===== FOOTER: Jira link, GitHub link and email (same on every page) ===== -->
-    <footer>
-      <p>
-        <a
-          href="https://group-project-cos10026.atlassian.net/jira/software/projects/SCRUM/boards/1"
-          >Jira project</a
-        >
-        |
-        <a href="https://github.com/mo-dotcom-26/SwinBURN-Group-Projekt"
-          >GitHub repository</a
-        >
-        |
-        <!-- mailto: opens the visitor's email app. The address is a placeholder for now -->
-        <a href="mailto:info@swinburn.com">info@swinburn.com</a>
-      </p>
-      <p>&copy; 2026 SwinBURN</p>
-    </footer>
-  </body>
-</html>
+    <?php include 'code_modules/footer.php'; ?>
