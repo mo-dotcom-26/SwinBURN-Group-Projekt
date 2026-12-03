@@ -1,45 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-  <!-- ==========================================================================
-  Author: Moritz - 106694564
-  Stylesheet author: Tuan - 106908210
+<?php
+// ==========================================================================
+// Author: Moritz - 106694564
+// Stylesheet author: Tuan - 106908210
+//
+// Page structure:
+// 1. Hero text  - Company name and integrated image
+// 2. main       - Information about our company and featured products
+// 3. footer     - Jira link, GitHub link and email link (via includes/footer.php)
+// ==========================================================================
 
-  Page structure:
-  1. Hero text  - Company name and integrated image
-  2. main       - iformation about our company and featured products
-  3. footer     - Jira link, GitHub link and email link
-  ========================================================================== -->
-<head>
-    <!-- SEO and Page Information-->
-    <meta name="description" content="SwinBURN supplies university students with essential study equipment and focus tools to support their academic journey.">
-    <meta name="keywords" content="SwinBURN, university tools, study essentials, earbuds, study equipment, student gear">
-    <meta name="author" content="SwinBURN / Moritz">
+$pageTitle = 'Home | SwinBURN - Study Equipment & Tools';
+$currentPage = 'index';
 
-    <!-- Browser Icon-->
-    <link rel="icon" type="image/png" href="images/fire.png">
-
-    <!-- Basic Metadata--> 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | SwinBURN - Study Equipment & Tools</title>
-
-    <!-- Stylesheet-->
-    <link rel="stylesheet" href="styleSwin.css">
-</head>
-<body>
-    <div class="fire-overlay">
-        <img src="images/animation.gif" alt="Fire animation">
-    </div>
-    <!-- Cross Page Navigation Menu-->
-    <header>
-        <nav aria-label="Main navigation">
-            <img class="logo" src="images/logo.png" alt="SwinBURNLogo">
-            <a href="index.html" aria-current="page">Home</a>
-            <a href="about.html">About</a>
-            <a href="jobs.html">Jobs</a>
-            <a href="apply.html">Apply</a>
-        </nav>
-    </header>
+require_once __DIR__ . '/includes/header.php';
+?>
 
     <main>
         <br>
@@ -111,25 +85,15 @@
         </table>
         <br><br>
         <!-- Search Box -->
-        <form action="search.html" method="GET" target="_blank">
+        <form action="search.php" method="GET" target="_blank">
             <h1>Search Our Catalog:</h1>
-            <label for="search-input">Find Equipment & Tools...</label>
+            <label for="search-input">Find Equipment &amp; Tools...</label>
             <input type="search" id="search-input" name="q" placeholder="Search notebooks, earbuds..." required>
             <button type="submit">Search</button>
         </form>
         <br><br><br><br><br>
     </main>
-    
-    <!-- Footer with links to Group Projekt-->
-    <footer>
-        <div>
-            <a href="https://group-project-cos10026.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank">Jira Project</a>
-             |
-            <a href="https://github.com/mo-dotcom-26/SwinBURN-Group-Projekt" target="_blank">GitHub Repository</a>
-             | 
-            <a href="mailto:info@swinburn.com">info@swinburn.com</a>
-        </div>
-        <p>&copy; 2026 SwinBURN</p>
-    </footer>
-</body>
-</html>
+
+<?php
+require_once __DIR__ . '/includes/footer.php';
+?>
