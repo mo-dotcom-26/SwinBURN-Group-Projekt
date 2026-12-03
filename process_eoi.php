@@ -120,8 +120,81 @@ function e($text)
     return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+$eoiNumber = null;
+$saveFailed = false;
+if (!$errors) {
+    require_once 'settings.php';
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+    $conn = null;
+    $stmt = null;
+    try {
+        $conn = mysqli_connect($host, $user, $password, $database);
+        mysqli_set_charset($conn, 'utf8mb4');
+        mysqli_query($conn, "CREATE TABLE IF NOT EXISTS eoi (
+            EOInumber INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            job_reference CHAR(5) NOT NULL,
+            first_name VARCHAR(20) NOT NULL,
+            last_name VARCHAR(20) NOT NULL,
+            date_of_birth DATE NOT NULL,
+            gender ENUM('female','male','other','prefer-not-to-say') NOT NULL,
+            country ENUM('Vietnam','Australia') NOT NULL,
+            street_address VARCHAR(40) NOT NULL,
+            suburb VARCHAR(40) NOT NULL,
+            state VARCHAR(20) NOT NULL,
+            postcode VARCHAR(5) NOT NULL,
+            email VARCHAR(100) NOT NULL,
+            phone VARCHAR(12) NOT NULL,
+            skills SET('html-css','javascript','ux-ui-design','accessibility',
+                       'sql','seo','product-listings','analytics') NOT NULL,
+            other_skills TEXT NULL,
+            status ENUM('New','Current','Final') NOT NULL DEFAULT 'New',
+            submitted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (EOInumber),
+            INDEX idx_eoi_job (job_reference),
+            INDEX idx_eoi_name (last_name, first_name),
+            INDEX idx_eoi_status (status)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        $stmt = mysqli_prepare($conn, 'INSERT INTO eoi (
+            job_reference, first_name, last_name, date_of_birth, gender, country,
+            street_address, suburb, state, postcode, email, phone, skills, other_skills
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $skillList = implode(',', $skills);
+        mysqli_stmt_bind_param(
+            $stmt,
+            'ssssssssssssss',
+            $data['jobref'],
+            $data['firstname'],
+            $data['lastname'],
+            $dateOfBirth,
+            $data['gender'],
+            $data['country'],
+            $data['street'],
+            $data['suburb'],
+            $data['state'],
+            $data['postcode'],
+            $data['email'],
+            $data['phone'],
+            $skillList,
+            $data['otherskills']
+        );
+        mysqli_stmt_execute($stmt);
+        $eoiNumber = mysqli_insert_id($conn);
+    } catch (mysqli_sql_exception $exception) {
+        $saveFailed = true;
+    } finally {
+        if ($stmt) {
+            mysqli_stmt_close($stmt);
+        }
+        if ($conn) {
+            mysqli_close($conn);
+        }
+    }
+}
+
 if ($errors) {
     http_response_code(422);
+} elseif ($saveFailed) {
+    http_response_code(503);
 }
 
 $pageTitle = 'Application | SwinBURN';
@@ -138,7 +211,15 @@ include 'code_modules/header.php';
             <?php endforeach; ?>
         </ul>
     <?php endif; ?>
-    <p>Your application has not been saved.</p>
+    <?php if ($eoiNumber !== null): ?>
+        <p>Your application has been submitted successfully.</p>
+        <p>EOInumber: <strong><?= e((string) $eoiNumber) ?></strong></p>
+    <?php else: ?>
+        <p>Your application has not been saved.</p>
+        <?php if ($saveFailed): ?>
+            <p>The application service is unavailable. Please try again later.</p>
+        <?php endif; ?>
+    <?php endif; ?>
     <p><a href="apply.php">Return to the application form</a></p>
 </main>
 <?php include 'code_modules/footer.php'; ?>
