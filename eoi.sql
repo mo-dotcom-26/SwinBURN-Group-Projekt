@@ -1,10 +1,11 @@
 -- ============================================================================
--- SwinBURN - Part 2 - Expression of Interest table
+-- SwinBURN - Expression of Interest table
 -- Author : Nguyen Nhat Nam (106214409)   Jira: eoi table (apply.php)
 -- Run in phpMyAdmin / mysql on the local server (XAMPP/MAMP: user root, NO password).
--- Select (or create) the group database first; the name lives in settings.php.
+-- Select the group database first; the name lives in settings.php.
 -- ============================================================================
 
+-- WARNING: this line deletes the table and all its rows. Only import on a fresh database.
 DROP TABLE IF EXISTS eoi;
 
 CREATE TABLE eoi (
@@ -59,8 +60,8 @@ INSERT INTO eoi
   (job_reference, first_name, last_name, date_of_birth, gender, country,
    street_address, suburb, state, postcode, email, phone, skills, other_skills, status)
 VALUES
-  ('MKT01','Nhật Nam','Nguyễn','2007-03-06','male','Vietnam',
-   '12 Nguyen Hue','District 1','TP Ho Chi Minh','70000','nam@example.com','0901234567',
+  ('MKT01','Lan Anh','Nguyễn','2000-01-15','female','Vietnam',
+   '12 Nguyen Hue','District 1','TP Ho Chi Minh','70000','lan.anh@example.com','0901234567',
    'html-css,sql,accessibility','Comfortable with Git and Jira.','New'),
   ('SEC02','Emma','Wilson','1999-11-21','female','Australia',
    '45 Collins St','Melbourne','VIC','3000','emma@example.com','0412345678',
