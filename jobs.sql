@@ -5,7 +5,7 @@ CREATE TABLE jobs (
     NOT NULL,
     title VARCHAR(60) NOT NULL,
     quote_text TEXT NULL, 
-    quote_author VARCHAR(300) NULL,
+    quote_author VARCHAR(1000) NULL,
     about_role TEXT NOT NULL,
     duties TEXT NOT NULL,
     success TEXT NOT NULL,
