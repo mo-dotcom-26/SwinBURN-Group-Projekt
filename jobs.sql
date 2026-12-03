@@ -1,11 +1,11 @@
---Written by Nguyen Nguyen Thuy Tram
+-- Written by Nguyen Nguyen Thuy Tram
 DROP TABLE IF EXISTS jobs;
 CREATE TABLE jobs (
-    job_reference VARCHAR(5) --varchar instead of char in case of whitespace
+    job_reference VARCHAR(5) -- varchar instead of char in case of whitespace
     NOT NULL,
     title VARCHAR(60) NOT NULL,
     quote_text TEXT NULL, 
-    quote_author VARCHAR(50) NULL,
+    quote_author VARCHAR(300) NULL,
     about_role TEXT NOT NULL,
     duties TEXT NOT NULL,
     success TEXT NOT NULL,
@@ -19,16 +19,16 @@ CREATE TABLE jobs (
 -- table type: application. use InnoDB to restore crashout, handle several requests at once, and a smooth looking for primary key.
 ENGINE= InnoDB
 CHARSET= utf8mb4
-COLLATE= utf8mb4_unicode_ci
+COLLATE= utf8mb4_unicode_ci;
 
 INSERT INTO jobs (job_reference, title, quote_text, quote_author, about_role, duties, success, requirements, benefits_title, benefits, posted_date, closing_date)
 VALUES
-('MK01', 
+('MKT01', 
 
 'Marketing Generalist',
---can be null
+-- can be null
 'A generalist understands that tactics without strategy is the noise before defeat, but strategy without execution is just a daydream. Our job is to bridge the gap between business reality and creative magic.',
---can be null
+-- can be null
 'Mark Ritson, a marketing professor, consultant, and columnist',
 
 'We are hiring a Marketing Generalist to own our day-to-day marketing execution and help shape our strategy, working with Sales and IT so that what we promote matches what we can deliver. You will report to the Marketing Manager, with a dotted line to Sales and the UX / Technical team.',
@@ -53,6 +53,7 @@ Clear, organized communication when handling several projects across teams
 Interest in how users move through a website, from discovering a product to completing an application or purchase
 Respect for working with a diverse team and across departments',
             
+'What we offer',
 'Salary: AUD 75,000 – 90,000 per year, paid monthly
 Annual performance bonus of up to 5% for meeting agreed conversion targets
 Health insurance, 20 days paid leave, flexible standard working hours, and an annual learning budget of AUD 1,500
@@ -65,7 +66,7 @@ Growth path toward Senior Marketing Specialist or Marketing Manager, based on pe
 
 'Security Engineer',
 NUll,
-NULL, --there was no quote_text and quote_author for this
+NULL, -- there was no quote_text and quote_author for this
 'As our Security Engineer, you will design, implement, and maintain the security controls that protect our platform, networks, and customer data. You will work closely with engineering, UX, and IT so that new features ship securely and vulnerabilities are fixed quickly. You will report to the Head of Security, with a dotted line to Engineering, the UX / Technical team, and IT',
 
 'Design and maintain security controls for our systems and networks, including firewalls, network segmentation, and encryption of data in transit and at rest
@@ -91,21 +92,22 @@ Ability to explain risk in plain language to non-security colleagues and help th
 Clear, organized communication when handling several priorities under pressure
 Nice to have: certifications such as CISSP, CISM, or CEH, and experience securing e-commerce or web applications',
 
-'What we offer:
-Salary: AUD 110,000 – 140,000 per year, paid monthly
+'What we offer:',
+'Salary: AUD 110,000 – 140,000 per year, paid monthly
 On-call allowance of AUD 500 per rostered week, plus time off in lieu after major incidents
 Health insurance, 20 days paid leave, standard working hours, an annual certification budget of AUD 3,000, and a company laptop
-Growth path toward Senior Security Engineer or Security Lead, based on performance and role scope' 
+Growth path toward Senior Security Engineer or Security Lead, based on performance and role scope',
 
 '2026-10-28',
 
 '2026-11-30'
-)
+),
 ('SAL03',
+
 'Sales Specialist',
 NULL,
 NULL, --there was no quote_text and quote_author for this
-'As our Sales Specialist, you will drive revenue growth by finding and winning new business, building lasting relationships with clients, and explaining clearly how our platform helps them sell. You will work closely with Marketing and the Technical/UX team so that what you promise clients matches what the platform delivers. You will report to the Sales Manager, with a dotted line to Marketing and the UX / Technical team.'
+'As our Sales Specialist, you will drive revenue growth by finding and winning new business, building lasting relationships with clients, and explaining clearly how our platform helps them sell. You will work closely with Marketing and the Technical/UX team so that what you promise clients matches what the platform delivers. You will report to the Sales Manager, with a dotted line to Marketing and the UX / Technical team.',
 
 'Find and qualify new opportunities through inbound leads from Marketing, outreach, referrals, and events
 Run the sales process from first contact to signed deal, and keep records in our CRM
@@ -117,7 +119,7 @@ Forecast your pipeline and report monthly on new accounts, revenue, conversion r
 
 'First 30 days: you know our platform, pricing, and ideal client profile, and have shadowed client calls and demos
 First 90 days: you are running your own pipeline and have reached the agreed number of qualified opportunities
-First 12 months: you are meeting your agreed annual quota and own a client segment or territory'
+First 12 months: you are meeting your agreed annual quota and own a client segment or territory',
 
 'Years in sales, account management, or a similar client-facing role (e-commerce or SaaS experience is a plus)
 Strong foundation in sales techniques, including prospecting, negotiation, and closing
@@ -126,6 +128,7 @@ Comfort with data: reading market and pipeline numbers and acting on them
 Clear, organized communication when managing several clients and deadlines
 Respect for working across teams and with clients from diverse backgrounds',
 
+'What we offer',
 'Base salary: AUD 70,000 – 85,000 per year, paid monthly
 Commission of 5% on new revenue each quarter, uncapped, paid with the following quarter''s first pay
 Quarterly bonus of AUD 2,000 for exceeding 120% of quota
