@@ -73,17 +73,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+$pageTitle   = 'Manager login - SwinBURN';
+$currentPage = 'login';
+include 'header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manager login - SwinBURN</title>
-  <!-- TODO: replace this head/header/footer with your shared includes -->
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
 <main>
   <div class="login-box">
     <h1>Manager login</h1>
@@ -113,5 +106,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
   </div>
 </main>
-</body>
-</html>
+<?php include 'footer.php'; ?>

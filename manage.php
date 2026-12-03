@@ -126,17 +126,10 @@ $refRes = mysqli_query($conn, 'SELECT DISTINCT job_reference FROM eoi ORDER BY j
 while ($r = mysqli_fetch_assoc($refRes)) {
     $jobRefs[] = $r['job_reference'];
 }
+$pageTitle   = 'Manage EOIs - SwinBURN';
+$currentPage = 'manage';
+include 'header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manage EOIs - SwinBURN</title>
-  <!-- TODO: replace this head/header/footer with your shared includes -->
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
 <main>
   <h1>HR Manager - Expressions of Interest</h1>
   <p><a href="logout.php">Log out</a></p>
@@ -251,8 +244,7 @@ while ($r = mysqli_fetch_assoc($refRes)) {
     </div>
   <?php endif; ?>
 </main>
-</body>
-</html>
 <?php
+include 'footer.php';
 mysqli_stmt_close($stmt);
 mysqli_close($conn);
