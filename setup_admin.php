@@ -1,10 +1,11 @@
 <?php
 /*
-  setup_admin.php - run ONCE in the browser, then DELETE this file.
+  setup_admin.php - run ONCE locally, then DELETE this file.
   Creates the marker's account (admin / admin) with a hashed password.
+  Run it before exporting the final SQL so the admin row is included.
 */
-require_once 'settings.php';
-$conn = @mysqli_connect($host, $user, $pwd, $sql_db);
+require_once 'settings.php';   // defines $host, $user, $password, $database
+$conn = @mysqli_connect($host, $user, $password, $database);
 if (!$conn) {
     exit('Database connection failed.');
 }
