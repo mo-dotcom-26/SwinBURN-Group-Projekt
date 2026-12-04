@@ -61,7 +61,7 @@ function print_list($heading, $text)
 // 3. Print the page
 $pageTitle = 'Jobs | SwinBURN';
 $currentPage = 'jobs';
-include 'code_modules/header.php';
+include '/header.php';
 ?>
 <main id="main">
     <h1>Jobs at SwinBURN</h1>
@@ -120,4 +120,4 @@ include 'code_modules/header.php';
         <p>Questions: <a href="mailto:SwinBURNAssistance@gmail.com">SwinBURNAssistance@gmail.com</a>.</p>
     </section>
 </main>
-<?php include 'code_modules/footer.php'; ?>
+<?php include '/footer.php'; ?>
