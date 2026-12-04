@@ -21,7 +21,7 @@ $pageTitle       = 'Apply | SwinBURN';
 $metaDescription = 'Apply for a technical or user experience role at SwinBURN, an online retail platform hiring in Australia and Vietnam.';
 $metaKeywords    = 'SwinBURN, apply, jobs, expression of interest, Vietnam, Australia';
 $currentPage     = 'apply';
-include '/header.inc';
+include __DIR__ . '/header.inc';
 ?>
     <!--
         Some parts of this code were generated or adapted using Claude (Anthropic, Claude Sonnet 5.5, October 2026).
@@ -587,4 +587,4 @@ include '/header.inc';
       </section>
     </main>
 
-    <?php include '/footer.inc'; ?>
+    <?php include __DIR__ . '/footer.inc'; ?>
