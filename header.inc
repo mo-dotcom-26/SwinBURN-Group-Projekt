@@ -53,7 +53,7 @@ if ($isLoggedIn) {
     <!-- Cross Page Navigation Menu -->
     <header>
         <nav aria-label="Main navigation">
-            <img class="logo" src="images/logo.png" alt="SwinBURNLogo">
+            <a class="logo-link" href="index.php"><img class="logo" src="images/logo.png" alt="SwinBURN logo - go to the Home page"></a>
             <a href="index.php"<?= $currentPage === 'index' ? ' aria-current="page"' : '' ?>>Home</a>
             <a href="about.php"<?= $currentPage === 'about' ? ' aria-current="page"' : '' ?>>About</a>
             <a href="jobs.php"<?= $currentPage === 'jobs' ? ' aria-current="page"' : '' ?>>Jobs</a>
