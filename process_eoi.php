@@ -199,7 +199,7 @@ if ($errors) {
 
 $pageTitle = 'Application | SwinBURN';
 $currentPage = 'apply';
-include 'code_modules/header.php';
+include 'header.inc';
 ?>
 <main id="main">
     <h1>Job application</h1>
@@ -222,4 +222,4 @@ include 'code_modules/header.php';
     <?php endif; ?>
     <p><a href="apply.php">Return to the application form</a></p>
 </main>
-<?php include 'code_modules/footer.php'; ?>
+<?php include 'footer.inc'; ?>
