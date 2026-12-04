@@ -5,8 +5,11 @@
 // Member: Nguyễn Duy Mạnh
 // ============================================
 
+$pageTitle = 'About | SwinBURN - Study Equipment & Tools';
+$currentPage = 'about';
+
 // Include the shared database settings file
-require_once 'settings.php';
+require_once __DIR__ . '/settings.php';
 
 // Create a database connection
 $conn = new mysqli($host, $user, $password, $database);
@@ -23,42 +26,10 @@ $sql = "SELECT member_name, project1_contribution, project2_contribution,
         ORDER BY member_id";
 
 $result = $conn->query($sql);
+
+// Load the shared header and navigation menu
+require_once __DIR__ . '/code_modules/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <!-- Basic document information -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="About the SwinBURN recruitment website project team for COS10026 Semester 3, 2026.">
-    <title>About Us | SwinBURN Careers</title>
-
-    <!-- Link to the shared Swinburne stylesheet -->
-    <link rel="stylesheet" href="styleSwin.css">
-
-    <!-- Embedded CSS example for the About page -->
-    <style>
-        /* Embedded CSS: styles the team introduction box */
-        .team-intro {
-            background-color: #f4f7fb;
-            border-left: 6px solid #2563eb;
-            padding: 1.5rem;
-            border-radius: 8px;
-        }
-    </style>
-</head>
-
-<body>
-    <!-- Common navigation menu shared across all pages -->
-    <header>
-        <nav aria-label="Main navigation">
-            <a class="logo-link" href="index.php"><img class="logo" src="images/logo.png" alt="SwinBURN logo - go to the Home page"></a>
-            <a href="index.php">Home</a>
-            <a href="about.php" aria-current="page">About</a>
-            <a href="jobs.php">Jobs</a>
-            <a href="apply.php">Apply</a>
-        </nav>
-    </header>
 
     <main>
         <!-- Page heading -->
@@ -239,16 +210,7 @@ $result = $conn->query($sql);
         </section>
     </main>
 
-    <!-- Common footer used across the website -->
-    <footer>
-        <div>
-            <a href="https://group-project-cos10026.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=none" target="_blank">Jira Project</a>
-            |
-            <a href="https://github.com/mo-dotcom-26/SwinBURN-Group-Projekt" target="_blank">GitHub Repository</a>
-            |
-            <a href="mailto:info@swinburn.com">info@swinburn.com</a>
-        </div>
-        <p>&copy; 2026 SwinBURN</p>
-    </footer>
-</body>
-</html>
+<?php
+// Load the shared footer and close the HTML document
+require_once __DIR__ . '/code_modules/footer.php';
+?>
