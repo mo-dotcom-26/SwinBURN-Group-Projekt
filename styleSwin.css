@@ -644,7 +644,7 @@ button:hover {
 }
 
 /* ==========================================================
-   APPLY PAGE STYLES - Nhat Nam (apply.html only)
+   APPLY PAGE STYLES - Nhat Nam (apply.php only)
    ========================================================== */
 
 /* Space between the form heading and the first box */
@@ -705,7 +705,7 @@ button[type="submit"]:hover {
 
 /* ==========================================================
    LOGO LINK (all pages) - Nhat Nam
-   The logo is now a link back to index.html (Home page).
+   The logo is now a link back to index.php (Home page).
    ========================================================== */
 
 nav a.logo-link {
