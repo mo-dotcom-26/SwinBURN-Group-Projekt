@@ -28,7 +28,7 @@ $sql = "SELECT member_name, project1_contribution, project2_contribution,
 $result = $conn->query($sql);
 
 // Load the shared header and navigation menu
-require_once __DIR__ . '/code_modules/header.php';
+require_once __DIR__ . '/header.inc';
 ?>
 
     <main>
@@ -212,5 +212,5 @@ require_once __DIR__ . '/code_modules/header.php';
 
 <?php
 // Load the shared footer and close the HTML document
-require_once __DIR__ . '/code_modules/footer.php';
+require_once __DIR__ . '/footer.inc';
 ?>
