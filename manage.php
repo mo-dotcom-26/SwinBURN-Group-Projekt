@@ -1,4 +1,10 @@
 <?php
+session_start();
+if (!isset($_SESSION['username'])) {
+    header('Location: login.php');
+    exit;
+}
+<?php
 /*
   manage.php - HR manager page (protected)
   Lists / filters / sorts EOIs, deletes by job reference, changes status.
