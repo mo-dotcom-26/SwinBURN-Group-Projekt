@@ -43,7 +43,7 @@ if ($isLoggedIn) {
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="styleSwin.css">
+    <link rel="stylesheet" href="styles/styleSwin.css">
 </head>
 <body>
     <div class="fire-overlay">
