@@ -92,12 +92,12 @@ include 'header.inc';
         <div class="form-row">
           <label for="username">Username</label>
           <input type="text" id="username" name="username" value="<?= e($username) ?>"
-                 autocomplete="username" required>
+                 autocomplete="username">
         </div>
         <div class="form-row">
           <label for="password">Password</label>
           <input type="password" id="password" name="password"
-                 autocomplete="current-password" required>
+                 autocomplete="current-password">
         </div>
         <div class="form-buttons">
           <button type="submit">Log in</button>

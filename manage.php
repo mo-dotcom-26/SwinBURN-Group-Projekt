@@ -151,7 +151,7 @@ include 'header.inc';
   <?php if ($error): ?><p class="form-error" role="alert"><?= e($error) ?></p><?php endif; ?>
 
   <!-- Filter + sort -->
-  <form method="get" action="manage.php">
+  <form novalidate method="get" action="manage.php">
     <fieldset>
       <legend>Search and sort</legend>
       <div class="form-row">
@@ -194,7 +194,7 @@ include 'header.inc';
   </form>
 
   <!-- Delete by job reference -->
-  <form method="post" action="manage.php"
+  <form novalidate method="post" action="manage.php"
         onsubmit="return confirm('Delete ALL EOIs for this job reference? This cannot be undone.');">
     <fieldset>
       <legend>Delete EOIs by job reference</legend>
@@ -202,7 +202,7 @@ include 'header.inc';
       <input type="hidden" name="action" value="delete_job">
       <div class="form-row">
         <label for="del_ref">Job reference</label>
-        <select id="del_ref" name="job_reference" required>
+        <select id="del_ref" name="job_reference">
           <option value="">Choose...</option>
           <?php foreach ($jobRefs as $ref): ?>
             <option value="<?= e($ref) ?>"><?= e($ref) ?></option>
@@ -237,7 +237,7 @@ include 'header.inc';
             <td><?= e(str_replace(',', ', ', $row['skills'])) ?></td>
             <td><?= e($row['submitted_at']) ?></td>
             <td>
-              <form method="post" action="manage.php?<?= e($_SERVER['QUERY_STRING']) ?>">
+              <form novalidate method="post" action="manage.php?<?= e($_SERVER['QUERY_STRING']) ?>">
                 <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                 <input type="hidden" name="action" value="update_status">
                 <input type="hidden" name="eoi_number" value="<?= e($row['EOInumber']) ?>">

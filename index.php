@@ -143,10 +143,10 @@ require_once __DIR__ . '/header.inc';
         <div class="section-spacer-md" aria-hidden="true"></div>
 
         <!-- jobs Search Box -->
-        <form action="jobs.php" method="GET" target="_blank">
+        <form novalidate action="jobs.php" method="GET" target="_blank">
             <h1>Search Our Catalog:</h1>
             <label for="search-input">Find Jobs &amp; enter here... </label>
-            <input type="search" id="search-input" name="q" placeholder="Search jobs..." required>
+            <input type="search" id="search-input" name="q" placeholder="Search jobs...">
             <button type="submit">Search</button>
         </form>
 

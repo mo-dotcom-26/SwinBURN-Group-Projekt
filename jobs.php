@@ -1,8 +1,7 @@
-<!--Coder's name: Nguyen Nguyen Thuy Tram
-This is to render job descriptions and every details DYNAMICALLY with PHP from jobs.php page.
--->
-
 <?php
+/*Coder's name: Nguyen Nguyen Thuy Tram
+This is to render job descriptions and every details DYNAMICALLY with PHP from jobs.php page.
+*/
 require_once 'settings.php';
 
 // 1. Get the data
@@ -10,7 +9,7 @@ require_once 'settings.php';
 mysqli_report(MYSQLI_REPORT_OFF);
 // all are required for a mysqli_login, conn hold the line.
 $conn = mysqli_connect($host, $user, $password, $database);
-//keep the job list empty is the databse is unavailable.
+//keep the job list empty if the database is unavailable.
 $jobs = [];
 //read the search term from the URL and trim surrounding whitespace 
 if (isset($_GET['q']) && is_string($_GET['q'])) {
@@ -61,7 +60,8 @@ function print_list($heading, $text)
 // 3. Print the page
 $pageTitle = 'Jobs | SwinBURN';
 $currentPage = 'jobs';
-include '/header.php';
+// shared header (navigation and stylesheet)
+include __DIR__ . '/header.inc';
 ?>
 <main id="main">
     <h1>Jobs at SwinBURN</h1>
@@ -69,6 +69,7 @@ include '/header.php';
     <div class="page">
         <section>
             <h2>Open roles:</h2>
+            <!--disable all HTML form validation at the client side. -->
             <form action="jobs.php" method="get" novalidate>
                 <label for="q">Search jobs</label>
                 <input type="search" id="q" name="q" value="<?= e($search) ?>">
@@ -107,6 +108,7 @@ include '/header.php';
             <?php endforeach; ?>
         </section>
     </div>
+    <!--do all the validations on the server side-->
     <section class="job-form-section">
         <h2>Found your job? Click the link below to start your application!</h2>
         <p><a class="apply-link" href="apply.php">Apply now</a></p>
@@ -120,4 +122,4 @@ include '/header.php';
         <p>Questions: <a href="mailto:SwinBURNAssistance@gmail.com">SwinBURNAssistance@gmail.com</a>.</p>
     </section>
 </main>
-<?php include '/footer.php'; ?>
+<?php include __DIR__ . '/footer.inc'; ?>
