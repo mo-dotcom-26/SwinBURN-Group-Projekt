@@ -47,7 +47,7 @@ if ($conn->connect_error) {
     $conn->close();
 }
 
-require_once __DIR__ . '/code_modules/header.php';
+require_once __DIR__ . '/header.inc';
 ?>
 
     <main>
@@ -200,5 +200,5 @@ require_once __DIR__ . '/code_modules/header.php';
     </script>
 
 <?php
-require_once __DIR__ . '/code_modules/footer.php';
+require_once __DIR__ . '/footer.inc';
 ?>
