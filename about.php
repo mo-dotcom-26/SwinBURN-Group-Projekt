@@ -31,6 +31,35 @@ $result = $conn->query($sql);
 require_once __DIR__ . '/header.inc';
 ?>
 
+    <style>
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+        .member-card {
+            background: #ffffff;
+            border: 1px solid #d9dee7;
+            border-left: 4px solid #1f3a5f;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+        }
+        .member-card h3 { margin-top: 0; }
+        .member-card blockquote {
+            margin: 1rem 0 0;
+            padding-left: 1rem;
+            border-left: 3px solid #b93a32;
+            font-style: italic;
+        }
+        .member-card .quote-translation {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.9em;
+            font-style: normal;
+            color: #444444;
+        }
+    </style>
+
     <main>
         <!-- Page heading -->
         <h1>About Our Team</h1>
@@ -75,46 +104,36 @@ require_once __DIR__ . '/header.inc';
         <section aria-labelledby="member-contributions">
             <h2 id="member-contributions">Team Members and Contributions</h2>
 
-            <!-- Definition list used for member details -->
-            <dl>
-                <?php
-                // Display member information dynamically from the database
-                if ($result && $result->num_rows > 0) {
-                    while ($member = $result->fetch_assoc()) {
-                        ?>
-                        <dt><strong><?php echo htmlspecialchars($member['member_name']); ?></strong></dt>
-
-                        <dd>
-                            Project 1 Contribution:
-                            <?php echo htmlspecialchars($member['project1_contribution']); ?>
-                        </dd>
-
-                        <dd>
-                            Project 2 Contribution:
-                            <?php echo htmlspecialchars($member['project2_contribution']); ?>
-                        </dd>
-
-                        <dd lang="<?php echo htmlspecialchars($member['quote_language']); ?>">
-                            Quote:
-                            “<?php echo htmlspecialchars($member['quote_original']); ?>”
-                        </dd>
-
-                        <dd>
-                            English translation:
-                            “<?php echo htmlspecialchars($member['quote_translation']); ?>”
-                        </dd>
-                        <?php
-                    }
-                } else {
+            <div class="member-grid">
+            <?php
+            // Display member information dynamically from the database
+            if ($result && $result->num_rows > 0) {
+                while ($member = $result->fetch_assoc()) {
                     ?>
-                    <dd>No member contribution information is currently available.</dd>
+                    <article class="member-card">
+                        <h3><?php echo htmlspecialchars($member['member_name']); ?></h3>
+
+                        <p><strong>Project 1:</strong>
+                            <?php echo htmlspecialchars($member['project1_contribution']); ?></p>
+
+                        <p><strong>Project 2:</strong>
+                            <?php echo htmlspecialchars($member['project2_contribution']); ?></p>
+
+                        <blockquote lang="<?php echo htmlspecialchars($member['quote_language']); ?>">
+                            “<?php echo htmlspecialchars($member['quote_original']); ?>”
+                            <span class="quote-translation">English: “<?php echo htmlspecialchars($member['quote_translation']); ?>”</span>
+                        </blockquote>
+                    </article>
                     <?php
                 }
+            } else {
+                echo '<p>No member contribution information is currently available.</p>';
+            }
 
-                // Close the database connection
-                $conn->close();
-                ?>
-            </dl>
+            // Close the database connection
+            $conn->close();
+            ?>
+            </div>
         </section>
 
         <!-- Team photo section -->
@@ -124,7 +143,7 @@ require_once __DIR__ . '/header.inc';
             <!-- Figure and figcaption used for the group photo -->
             <figure class="team-photo">
                 <img src="images/swinburn.jpg" alt="Group photo of the SwinBURN project team" width="600">
-                <figcaption>swinburnnn</figcaption>
+                <figcaption>The SwinBURN project team</figcaption>
             </figure>
         </section>
 
