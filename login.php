@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $pageTitle   = 'Manager login - SwinBURN';
 $currentPage = 'login';
-include 'header.php';
+include 'header.inc';
 ?>
 <main>
   <div class="login-box">
@@ -106,4 +106,4 @@ include 'header.php';
     </form>
   </div>
 </main>
-<?php include 'footer.php'; ?>
+<?php include 'footer.inc'; ?>
