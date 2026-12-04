@@ -128,7 +128,7 @@ while ($r = mysqli_fetch_assoc($refRes)) {
 }
 $pageTitle   = 'Manage EOIs - SwinBURN';
 $currentPage = 'manage';
-include 'header.php';
+include 'header.inc';
 ?>
 <main>
   <h1>HR Manager - Expressions of Interest</h1>
@@ -245,6 +245,6 @@ include 'header.php';
   <?php endif; ?>
 </main>
 <?php
-include 'footer.php';
+include 'footer.inc';
 mysqli_stmt_close($stmt);
 mysqli_close($conn);
