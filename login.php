@@ -2,7 +2,7 @@
 /*
   login.php - manager login
   Sets $_SESSION['manager'] on success, then goes to manage.php.
-  Assumes settings.php defines $host, $user, $pwd, $sql_db.
+  Assumes settings.php defines $host, $user, $password, $database.
 */
 session_start();
 
@@ -34,13 +34,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Invalid request. Please try again.';
     } else {
         $username = trim($_POST['username'] ?? '');
-        $password = $_POST['password'] ?? '';
+        $inputPassword = $_POST['password'] ?? '';
 
-        if ($username === '' || $password === '') {
+        if ($username === '' || $inputPassword === '') {
             $error = 'Please enter your username and password.';
         } else {
             require_once 'settings.php';
-            $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
+            $conn = @mysqli_connect($host, $user, $password, $database);
             if (!$conn) {
                 $error = 'Service unavailable. Please try again later.';
             } else {
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 mysqli_stmt_close($stmt);
                 mysqli_close($conn);
 
-                if ($found && password_verify($password, $storedHash)) {
+                if ($found && password_verify($inputPassword, $storedHash)) {
                     session_regenerate_id(true);       // stop session fixation
                     $_SESSION['manager']  = $username;
                     $_SESSION['csrf']     = bin2hex(random_bytes(32));
