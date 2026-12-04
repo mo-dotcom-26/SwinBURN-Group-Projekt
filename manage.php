@@ -1,17 +1,24 @@
 <?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 session_start();
-if (!isset($_SESSION['username'])) {
+
+/*
+  manage.php - HR manager page (protected)
+  ...
+*/
+
+if (empty($_SESSION['manager'])) {
     header('Location: login.php');
     exit;
 }
-<?php
 /*
   manage.php - HR manager page (protected)
   Lists / filters / sorts EOIs, deletes by job reference, changes status.
   Assumes: settings.php defines $host, $user, $password, $database
            login.php sets $_SESSION['manager'] after a successful login
 */
-session_start();
+
 
 // ---- Access control: only a logged-in manager gets in ----
 if (empty($_SESSION['manager'])) {
