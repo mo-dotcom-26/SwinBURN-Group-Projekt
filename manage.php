@@ -2,7 +2,7 @@
 /*
   manage.php - HR manager page (protected)
   Lists / filters / sorts EOIs, deletes by job reference, changes status.
-  Assumes: settings.php defines $host, $user, $pwd, $sql_db
+  Assumes: settings.php defines $host, $user, $password, $database
            login.php sets $_SESSION['manager'] after a successful login
 */
 session_start();
@@ -19,7 +19,7 @@ if (empty($_SESSION['csrf'])) {
 }
 
 require_once 'settings.php';
-$conn = @mysqli_connect($host, $user, $pwd, $sql_db);
+$conn = @mysqli_connect($host, $user, $password, $database);
 if (!$conn) {
     http_response_code(500);
     exit('Database connection failed.');
