@@ -58,6 +58,10 @@ require_once __DIR__ . '/header.inc';
             font-style: normal;
             color: #444444;
         }
+        section[aria-labelledby="group-details"] ul,
+        section[aria-labelledby="group-details"] ul ul {
+            list-style-type: disc;
+        }
     </style>
 
     <main>
